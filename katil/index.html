@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Reşîd — Halkaya katıl</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fbf6ec; color: #2b2f29;
+           text-align: center; padding: 2rem 1rem; }
+    .kod { font-size: 1.6rem; font-weight: 700; letter-spacing: .08em; margin: 1rem 0; }
+    a.btn, button { display: block; width: 100%; max-width: 20rem; margin: .75rem auto;
+           padding: .9rem; border-radius: 1rem; border: 0; font-size: 1rem;
+           text-decoration: none; cursor: pointer; }
+    a.btn { background: #4f6b4a; color: #fff; }
+    button { background: #f3eada; color: #2b2f29; }
+  </style>
+</head>
+<body>
+  <h1>Reşîd</h1>
+  <div id="davet" hidden>
+    <p>Bir halkaya davet edildin.</p>
+    <a class="btn" id="ac">Uygulamada aç</a>
+    <p>Açılmazsa uygulamada “Koda katıl”a bu kodu yaz:</p>
+    <div class="kod" id="kod"></div>
+    <button id="kopyala">Kodu kopyala</button>
+  </div>
+  <p id="hata" hidden>Bu linkte davet kodu yok.</p>
+  <script>
+    var kod = (new URLSearchParams(location.search).get('kod') || '')
+      .replace(/[^a-zA-Z0-9]/g, '').toLowerCase().slice(0, 32);
+    if (kod) {
+      document.getElementById('davet').hidden = false;
+      document.getElementById('ac').href = 'resid://katil?kod=' + kod;
+      document.getElementById('kod').textContent = kod.match(/.{1,4}/g).join('-');
+      document.getElementById('kopyala').onclick = function () {
+        navigator.clipboard.writeText(kod);
+        this.textContent = 'Kopyalandı';
+      };
+    } else {
+      document.getElementById('hata').hidden = false;
+    }
+  </script>
+</body>
+</html>
